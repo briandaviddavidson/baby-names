@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources &amp; methods · What We Name Our Babies</title>
+<meta name="description" content="Where the data in “What We Name Our Babies” comes from, and how it was processed.">
+<style>
+:root{--bg:#faf9f6;--surface:#ffffff;--text:#1a1a1a;--muted:#6b6b6b;--rule:#e2dfd8;--accent:#b3263a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 20px 64px}nav{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}nav a{color:inherit;opacity:.8;text-decoration:none;font-weight:500}nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:28px 0 4px}.sub{color:var(--muted);margin:0 0 28px}
+h2{font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--rule)}h3{font-size:17px;margin:24px 0 6px}
+a{color:var(--accent)}code{font-size:.9em;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:0 4px;word-break:break-word}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:4px 20px 12px;margin:0 0 20px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--rule)}
+li{margin:4px 0;overflow-wrap:anywhere}footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<nav aria-label="Navigation"><a id="back-story" href="../">&larr; Back to the story</a><a href="https://briandaviddavidson.com/">briandaviddavidson.com</a></nav>
+<h1>Sources &amp; methods</h1><p class="sub">What We Name Our Babies</p>
+<section class="card"><div class="table"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>URL</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>National baby names, 1880–present (<code>names.zip</code>: one file per year, rows of name, sex, count)</td>
+<td><a target="_blank" rel="noopener" href="https://www.ssa.gov/oact/babynames/limits.html">https://www.ssa.gov/oact/babynames/limits.html</a></td>
+<td>U.S. government work (public domain)</td>
+</tr>
+<tr>
+<td>Baby names by state and DC, 1910–present (<code>namesbystate.zip</code>)</td>
+<td><a target="_blank" rel="noopener" href="https://www.ssa.gov/oact/babynames/limits.html">https://www.ssa.gov/oact/babynames/limits.html</a></td>
+<td>U.S. government work (public domain)</td>
+</tr>
+<tr>
+<td>Catalog pages used as a fallback route to the same files</td>
+<td><a target="_blank" rel="noopener" href="https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data">https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data</a> · <a target="_blank" rel="noopener" href="https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-state-and-district-of-columbia-data">https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-state-and-district-of-columbia-data</a></td>
+<td>U.S. government work</td>
+</tr>
+</tbody></table></div>
+<p><code>fetch-data</code> records which source it used in <code>data/raw/source.json</code>; <code>transform</code> copies it into <code>years.json</code>.</p>
+<h2>Gaps in the data</h2>
+<ul>
+<li><strong>Rare names.</strong> To protect privacy, SSA leaves out any name given to fewer than 5 babies of one sex in a year, and the state files apply the same rule per state. A missing year can mean fewer than 5 babies, not none, and yearly totals run slightly below the true number of births.</li>
+<li><strong>Trimmed for size.</strong> Names given to fewer than 100 babies across all years are left out; ranks are kept for the top 1,000 only, as in SSA&#39;s own tables; state data is kept for names with at least 1,000 babies nationally.</li>
+</ul>
+</section>
+
+<footer>Figures on the story page are computed from these sources by the scripts in the project's repository. A data story by Brian Davidson, built with Claude.</footer>
+</main><script>(function(){var a=document.getElementById('back-story');a.href=location.pathname.replace(/sources\/?(index\.html)?$/,'')||'/';})();</script>
+</body></html>

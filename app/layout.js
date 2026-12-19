@@ -1,3 +1,4 @@
+import { BASE_PATH } from '../lib/site.js';
 import '@fontsource-variable/public-sans';
 import '@fontsource-variable/fraunces';
 import Script from 'next/script';
@@ -49,7 +50,7 @@ export default function RootLayout({ children }) {
           `}
         </Script>
       </head>
-      <body suppressHydrationWarning><nav className="bdd-back" aria-label="Back to main site" style={{padding:"10px 16px 0",maxWidth:1200,margin:"0 auto",fontSize:14,lineHeight:1.4}}><a href="https://briandaviddavidson.com/" style={{color:"inherit",opacity:.8,textDecoration:"none",fontWeight:500}}>&larr; Back to briandaviddavidson.com</a></nav>{children}</body>
+      <body suppressHydrationWarning><nav className="bdd-back" aria-label="Back to main site" style={{padding:"10px 16px 0",maxWidth:1200,margin:"0 auto",fontSize:14,lineHeight:1.4}}><a href="https://briandaviddavidson.com/" style={{color:"inherit",opacity:.8,textDecoration:"none",fontWeight:500}}>&larr; Back to briandaviddavidson.com</a><a href={`${BASE_PATH}/sources/`} style={{color:"inherit",opacity:.8,textDecoration:"none",fontWeight:500,marginLeft:16}}>Sources &amp; methods</a></nav>{children}</body>
     </html>
   );
 }
