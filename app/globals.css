@@ -104,38 +104,6 @@ a:hover {
 }
 
 /* Site bar */
-.site-bar {
-  border-bottom: 1px solid var(--rule);
-}
-
-.site-bar .wrap {
-  align-items: center;
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
-  min-height: 56px;
-}
-
-.site-name {
-  align-items: center;
-  display: inline-flex;
-  font-weight: 500;
-  gap: 10px;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-}
-
-.site-name .mark {
-  color: var(--accent);
-  height: 26px;
-  width: 26px;
-}
-
-.site-bar .byline {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
 /* Hero */
 .hero {
   padding: 72px 0 56px;
