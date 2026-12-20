@@ -18,17 +18,6 @@ export default function Home() {
 
   return (
     <>
-      <header className="site-bar">
-        <div className="wrap">
-          <a className="site-name" href="#top">
-            What We Name Our Babies
-          </a>
-          <a className="byline" href="https://briandaviddavidson.com/">
-            Brian Davidson
-          </a>
-        </div>
-      </header>
-
       <main className="wrap" id="top">
         <section className="hero" aria-labelledby="page-title">
           <p className="eyebrow">
